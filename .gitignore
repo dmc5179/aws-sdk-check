@@ -1,0 +1,3 @@
+partitions/
+__pycache__/
+*.tmp

@@ -1,0 +1,172 @@
+---
+# Input for matrix.py: what each OpenShift component does, which deployment types need it, what
+# the docs support per OCP version, and the bugs and installer gaps to annotate.
+#
+# Rules:
+# - Support status comes only from the docs (`versions:`). A bug is something wrong with a
+#   supported configuration, so it is an annotation and never changes the support status.
+# - Installer gaps are code that would have to change to support more regions. They feed the
+#   engineering ask for broader region support, not the support status.
+# - The SDK verdict says whether every component a deployment needs has an SDK whose partition
+#   table knows the region. Without a match, an SDK falls back to the standard partition and
+#   calls <service>.<region>.amazonaws.com, which doesn't exist in an ISO partition.
+
+regions:
+  - us-iso-east-1
+  - us-iso-west-1
+  - us-isob-east-1
+  - us-isob-west-1
+  - us-isof-east-1
+  - us-isof-south-1
+
+deployments:
+  ipi:
+    name: IPI (installer-managed Route 53)
+  ipi-updns:
+    name: IPI with user-provisioned DNS (external DNS)
+  upi-r53:
+    name: UPI with Route 53 (ingress operator manages *.apps)
+  upi-nor53:
+    name: UPI without Route 53 (DNS records by hand)
+
+# Release image tag -> what it does with AWS and which deployments need it.
+# needed_for: deployment IDs, "all", or empty for optional features (listed under features:).
+components:
+  installer:
+    function: provisions infrastructure, Route 53 zone and records (IPI)
+    needed_for: [ipi, ipi-updns]
+  aws-cluster-api-controllers:
+    function: Cluster API provider (CAPA) that the installer uses to build IPI infrastructure
+    needed_for: [ipi, ipi-updns]
+  cluster-ingress-operator:
+    function: creates the *.apps record in Route 53
+    needed_for: [ipi, upi-r53]
+  aws-cloud-controller-manager:
+    function: node lifecycle, Service type=LoadBalancer (router NLB)
+    needed_for: [all]
+  machine-config-operator:
+    function: machine config server and daemons (AWS calls for node metadata)
+    needed_for: [all]
+  cloud-credential-operator:
+    function: cloud credentials for operators; ccoctl for Manual/STS mode
+    needed_for: [all]
+  aws-ebs-csi-driver:
+    function: EBS persistent volumes
+    needed_for: [all]
+  aws-ebs-csi-driver-operator:
+    function: deploys the EBS CSI driver
+    needed_for: [all]
+  cluster-image-registry-operator:
+    function: creates the S3 bucket for the internal registry
+    needed_for: [all]
+  docker-registry:
+    function: internal image registry, S3 storage
+    needed_for: [all]
+  aws-machine-controllers:
+    function: machine API (MachineSets); in UPI only if you keep or add MachineSets
+    needed_for: [ipi, ipi-updns]
+  cli:
+    function: oc (client side)
+    needed_for: []
+  cloud-network-config-controller:
+    function: egress IPs
+    needed_for: []
+    feature: Egress IPs
+    workaround: >-
+      An ec2 entry in platform.aws.serviceEndpoints fixes it: the network operator passes it as
+      --platform-api-url and the controller signs with the cluster region.
+  aws-pod-identity-webhook:
+    function: STS web identity for pods
+    needed_for: []
+    feature: Short-term credentials (STS) for workloads
+  aws-kms-encryption-provider:
+    function: etcd encryption with AWS KMS
+    needed_for: []
+    feature: etcd encryption with KMS
+  aws-karpenter-provider-aws:
+    function: Karpenter node autoscaling
+    needed_for: []
+    feature: Karpenter autoscaling
+  aws-node-termination-handler:
+    function: spot and scheduled-event handling
+    needed_for: []
+    feature: Node termination handler
+  rhel-coreos:
+    function: Ignition fetching s3:// ignition configs (bootstrap only)
+    needed_for: [all]
+    optional_scan: true
+
+# Docs support statement per OCP minor version. Regions not listed are unsupported for every
+# deployment. Status values: Supported, Technology Preview, Not supported.
+versions:
+  "4.22":
+    source: >-
+      Installing on AWS 4.22: §2.7.4 (secret regions), §3.7 (specialized regions, IPI),
+      chapter 4 (UPI), §3.3.4.4 (user-provisioned DNS, Technology Preview)
+    supported_regions: [us-iso-east-1, us-isob-east-1]
+    deployments:
+      ipi: Supported
+      ipi-updns: Technology Preview
+      upi-r53: Supported
+      upi-nor53: Supported
+    notes:
+      - id: N1
+        deployments: [ipi, ipi-updns]
+        text: >-
+          The 4.22 docs say installing into a secret region with the Cluster API implementation
+          "has not been tested" and cite a known NLB security-group failure (OCPBUGS-33311).
+      - id: N2
+        deployments: [upi-r53]
+        text: >-
+          In a secret region the api-int record must be a CNAME, not an alias (UPI chapter,
+          network and load balancer template).
+      - id: N3
+        deployments: [all]
+        text: >-
+          Secret regions need a custom RHCOS AMI, the region CA in additionalTrustBundle, a private
+          cluster (no public Route 53 zones), and VPC endpoints or a proxy (§3.7.3–3.7.5).
+
+# Bugs in supported configurations. Annotations only. partitions: which ISO partitions are
+# affected; versions: OCP minors affected.
+bugs:
+  - id: OCPBUGS-33311
+    title: Cluster API install of a C2S/SC2S cluster fails (NLB security groups)
+    deployments: [ipi, ipi-updns]
+    partitions: [aws-iso, aws-iso-b]
+    versions: ["4.22"]
+    status: >-
+      Closed 2026-03-24, but the 4.22 docs still cite it and call secret-region Cluster API
+      installs untested.
+  - id: OCPBUGS-78093
+    title: IPI with user-provisioned DNS fails in top secret regions ("no IP address found in lbconfig")
+    deployments: [ipi-updns]
+    partitions: [aws-iso, aws-iso-b, aws-iso-f]
+    versions: ["4.22"]
+    status: >-
+      POST. Fix PRs openshift/installer #10531 (main) and #10555 (release-4.22, OCPBUGS-86038,
+      ASSIGNED), held since 2026-05-18 for C2S/SC2S testing.
+
+# Installer code that names regions or partitions and would have to change to support more ISO
+# regions. Shown only for regions outside
+# supported_regions. regions: exact regions affected, or partitions:.
+installer_gaps:
+  - id: G1
+    title: IsSecretRegion() matches only aws-iso and aws-iso-b
+    where: pkg/asset/installconfig/aws/regions.go:58
+    effect: >-
+      additionalTrustBundle isn't written to the cloud-provider-config manifest or the bootstrap
+      cloud-ca-cert.pem. UPI can add both by hand; IPI can't.
+    deployments: [all]
+    partitions: [aws-iso-f]
+  - id: G2
+    title: CAPA leaves security groups off NLBs only in us-iso-east-1, us-iso-west-1, us-isob-east-1
+    where: cluster-api/providers/aws/vendor/sigs.k8s.io/cluster-api-provider-aws/v2/pkg/cloud/services/elb/loadbalancer.go:70
+    effect: IPI creates the API NLB with security groups, which ISO NLBs are expected to reject.
+    deployments: [ipi, ipi-updns]
+    regions: [us-isob-west-1, us-isof-east-1, us-isof-south-1]
+  - id: G3
+    title: destroy cluster's tagging-client switch lists only us-iso-east-1, us-iso-west-1, us-isob-east-1
+    where: pkg/destroy/aws/aws.go:301
+    effect: destroy adds a us-east-1 tagging client that fails on every query.
+    deployments: [ipi, ipi-updns]
+    regions: [us-isob-west-1, us-isof-east-1, us-isof-south-1]
