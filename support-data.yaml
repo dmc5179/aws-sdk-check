@@ -126,13 +126,14 @@ versions:
           Secret regions need a custom RHCOS AMI, the region CA in additionalTrustBundle, a private
           cluster (no public Route 53 zones), and VPC endpoints or a proxy (§3.7.3–3.7.5).
 
-# Bugs in supported configurations. Annotations only. partitions: which ISO partitions are
+# Bugs. impact: blocker (install fails until fixed) or note (default). partitions: which ISO partitions are
 # affected; versions: OCP minors affected.
 bugs:
   - id: OCPBUGS-33311
     title: Cluster API install of a C2S/SC2S cluster fails (NLB security groups)
     deployments: [ipi, ipi-updns]
     partitions: [aws-iso, aws-iso-b]
+    impact: note
     versions: ["4.22"]
     status: >-
       Closed 2026-03-24, but the 4.22 docs still cite it and call secret-region Cluster API
@@ -141,14 +142,15 @@ bugs:
     title: IPI with user-provisioned DNS fails in top secret regions ("no IP address found in lbconfig")
     deployments: [ipi-updns]
     partitions: [aws-iso, aws-iso-b, aws-iso-f]
+    impact: blocker
     versions: ["4.22"]
     status: >-
       POST. Fix PRs openshift/installer #10531 (main) and #10555 (release-4.22, OCPBUGS-86038,
       ASSIGNED), held since 2026-05-18 for C2S/SC2S testing.
 
 # Installer code that names regions or partitions and would have to change to support more ISO
-# regions. Shown only for regions outside
-# supported_regions. regions: exact regions affected, or partitions:.
+# regions. Shown only for regions outside supported_regions. regions: exact regions affected, or
+# partitions:. impact: blocker (default), workaround, or minor (install works), per deployment or for all.
 installer_gaps:
   - id: G1
     title: IsSecretRegion() matches only aws-iso and aws-iso-b
@@ -158,10 +160,16 @@ installer_gaps:
       cloud-ca-cert.pem. UPI can add both by hand; IPI can't.
     deployments: [all]
     partitions: [aws-iso-f]
+    impact: {ipi: blocker, ipi-updns: blocker, upi-r53: workaround, upi-nor53: workaround}
+    workaround: >-
+      UPI: add the region CA by hand to the cloud-provider-config manifest (ca-bundle.pem) and to the
+      bootstrap /opt/openshift/tls/cloud-ca-cert.pem. IPI has no hook for this.
   - id: G2
     title: CAPA leaves security groups off NLBs only in us-iso-east-1, us-iso-west-1, us-isob-east-1
     where: cluster-api/providers/aws/vendor/sigs.k8s.io/cluster-api-provider-aws/v2/pkg/cloud/services/elb/loadbalancer.go:70
-    effect: IPI creates the API NLB with security groups, which ISO NLBs are expected to reject.
+    effect: >-
+      IPI creates the API NLB with security groups, which ISO NLBs don't accept (verified in
+      us-iso-east-1, assumed for every ISO region until proven otherwise).
     deployments: [ipi, ipi-updns]
     regions: [us-isob-west-1, us-isof-east-1, us-isof-south-1]
   - id: G3
@@ -170,3 +178,5 @@ installer_gaps:
     effect: destroy adds a us-east-1 tagging client that fails on every query.
     deployments: [ipi, ipi-updns]
     regions: [us-isob-west-1, us-isof-east-1, us-isof-south-1]
+    impact: minor
+    workaround: After destroy, delete the remaining tagged resources by hand.

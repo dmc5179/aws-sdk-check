@@ -1,130 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1653" height="409" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
-<rect width="1653" height="409" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1875" height="409" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
+<rect width="1875" height="409" fill="#ffffff"/>
 <text x="0" y="17" font-size="15" font-weight="bold">OpenShift 4.22.22 on AWS ISO regions</text>
-<text x="0" y="34" fill="#555">Docs support status / AWS SDK check / annotations</text>
+<text x="0" y="34" fill="#555">Docs status where Red Hat supports the region; elsewhere, what should work today</text>
 <rect x="0" y="44" width="377" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
 <text x="10" y="67" font-weight="bold">Deployment</text>
-<rect x="377" y="44" width="272" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="377" y="44" width="202" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
 <text x="387" y="67" font-weight="bold">us-iso-east-1</text>
-<text x="387" y="84" fill="#555">(aws-iso)</text>
-<rect x="649" y="44" width="111" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
-<text x="659" y="67" font-weight="bold">us-iso-west-1</text>
-<text x="659" y="84" fill="#555">(aws-iso)</text>
-<rect x="760" y="44" width="272" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
-<text x="770" y="67" font-weight="bold">us-isob-east-1</text>
-<text x="770" y="84" fill="#555">(aws-iso-b)</text>
-<rect x="1032" y="44" width="118" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
-<text x="1042" y="67" font-weight="bold">us-isob-west-1</text>
-<text x="1042" y="84" fill="#555">(aws-iso-b)</text>
-<rect x="1150" y="44" width="251" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
-<text x="1160" y="67" font-weight="bold">us-isof-east-1</text>
-<text x="1160" y="84" fill="#555">(aws-iso-f)</text>
-<rect x="1401" y="44" width="251" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
-<text x="1411" y="67" font-weight="bold">us-isof-south-1</text>
-<text x="1411" y="84" fill="#555">(aws-iso-f)</text>
+<text x="387" y="84" fill="#555">(aws-iso), docs: supported</text>
+<rect x="579" y="44" width="167" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="589" y="67" font-weight="bold">us-iso-west-1</text>
+<text x="589" y="84" fill="#555">(aws-iso)</text>
+<rect x="746" y="44" width="216" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="756" y="67" font-weight="bold">us-isob-east-1</text>
+<text x="756" y="84" fill="#555">(aws-iso-b), docs: supported</text>
+<rect x="962" y="44" width="195" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="972" y="67" font-weight="bold">us-isob-west-1</text>
+<text x="972" y="84" fill="#555">(aws-iso-b)</text>
+<rect x="1157" y="44" width="279" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="1167" y="67" font-weight="bold">us-isof-east-1</text>
+<text x="1167" y="84" fill="#555">(aws-iso-f)</text>
+<rect x="1436" y="44" width="279" height="54" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="1446" y="67" font-weight="bold">us-isof-south-1</text>
+<text x="1446" y="84" fill="#555">(aws-iso-f)</text>
 <rect x="0" y="98" width="377" height="71" fill="#ffffff" stroke="#d0d7de"/>
 <text x="10" y="121" font-weight="bold">IPI (installer-managed Route 53)</text>
-<rect x="377" y="98" width="272" height="71" fill="#d4edda" stroke="#d0d7de"/>
+<rect x="377" y="98" width="202" height="71" fill="#b7e4c7" stroke="#d0d7de"/>
 <text x="387" y="121" font-weight="bold">Supported</text>
-<text x="387" y="138" fill="#1a7f37">SDK OK</text>
+<text x="387" y="138" fill="#1a7f37">No known blocker</text>
 <text x="387" y="155" fill="#555">N1, N3, OCPBUGS-33311</text>
-<rect x="649" y="98" width="111" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="659" y="121" font-weight="bold">Not supported</text>
-<text x="659" y="138" fill="#1a7f37">SDK OK</text>
-<text x="659" y="155" fill="#555"></text>
-<rect x="760" y="98" width="272" height="71" fill="#d4edda" stroke="#d0d7de"/>
-<text x="770" y="121" font-weight="bold">Supported</text>
-<text x="770" y="138" fill="#1a7f37">SDK OK</text>
-<text x="770" y="155" fill="#555">N1, N3, OCPBUGS-33311</text>
-<rect x="1032" y="98" width="118" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="1042" y="121" font-weight="bold">Not supported</text>
-<text x="1042" y="138" fill="#1a7f37">SDK OK</text>
-<text x="1042" y="155" fill="#555">G2, G3</text>
-<rect x="1150" y="98" width="251" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="1160" y="121" font-weight="bold">Not supported</text>
-<text x="1160" y="138" fill="#b00020">SDK gap: cluster-ingress-operator</text>
-<text x="1160" y="155" fill="#555">G1, G2, G3</text>
-<rect x="1401" y="98" width="251" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="1411" y="121" font-weight="bold">Not supported</text>
-<text x="1411" y="138" fill="#b00020">SDK gap: cluster-ingress-operator</text>
-<text x="1411" y="155" fill="#555">G1, G2, G3</text>
+<rect x="579" y="98" width="167" height="71" fill="#d8f3dc" stroke="#d0d7de"/>
+<text x="589" y="121" font-weight="bold">Works, untested</text>
+<text x="589" y="138" fill="#1a7f37">No known blocker</text>
+<text x="589" y="155" fill="#555">N1, N3, OCPBUGS-33311</text>
+<rect x="746" y="98" width="216" height="71" fill="#b7e4c7" stroke="#d0d7de"/>
+<text x="756" y="121" font-weight="bold">Supported</text>
+<text x="756" y="138" fill="#1a7f37">No known blocker</text>
+<text x="756" y="155" fill="#555">N1, N3, OCPBUGS-33311</text>
+<rect x="962" y="98" width="195" height="71" fill="#ffebe9" stroke="#d0d7de"/>
+<text x="972" y="121" font-weight="bold">Needs fix</text>
+<text x="972" y="138" fill="#b00020">Fix: G2</text>
+<text x="972" y="155" fill="#555">N1, N3, OCPBUGS-33311, G3</text>
+<rect x="1157" y="98" width="279" height="71" fill="#ffebe9" stroke="#d0d7de"/>
+<text x="1167" y="121" font-weight="bold">Needs fix</text>
+<text x="1167" y="138" fill="#b00020">Fix: cluster-ingress-operator, G1, G2</text>
+<text x="1167" y="155" fill="#555">N1, N3, G3</text>
+<rect x="1436" y="98" width="279" height="71" fill="#ffebe9" stroke="#d0d7de"/>
+<text x="1446" y="121" font-weight="bold">Needs fix</text>
+<text x="1446" y="138" fill="#b00020">Fix: cluster-ingress-operator, G1, G2</text>
+<text x="1446" y="155" fill="#555">N1, N3, G3</text>
 <rect x="0" y="169" width="377" height="71" fill="#ffffff" stroke="#d0d7de"/>
 <text x="10" y="192" font-weight="bold">IPI with user-provisioned DNS (external DNS)</text>
-<rect x="377" y="169" width="272" height="71" fill="#fff3cd" stroke="#d0d7de"/>
+<rect x="377" y="169" width="202" height="71" fill="#fff3cd" stroke="#d0d7de"/>
 <text x="387" y="192" font-weight="bold">Technology Preview</text>
-<text x="387" y="209" fill="#1a7f37">SDK OK</text>
-<text x="387" y="226" fill="#555">N1, N3, OCPBUGS-33311, OCPBUGS-78093</text>
-<rect x="649" y="169" width="111" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="659" y="192" font-weight="bold">Not supported</text>
-<text x="659" y="209" fill="#1a7f37">SDK OK</text>
-<text x="659" y="226" fill="#555"></text>
-<rect x="760" y="169" width="272" height="71" fill="#fff3cd" stroke="#d0d7de"/>
-<text x="770" y="192" font-weight="bold">Technology Preview</text>
-<text x="770" y="209" fill="#1a7f37">SDK OK</text>
-<text x="770" y="226" fill="#555">N1, N3, OCPBUGS-33311, OCPBUGS-78093</text>
-<rect x="1032" y="169" width="118" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="1042" y="192" font-weight="bold">Not supported</text>
-<text x="1042" y="209" fill="#1a7f37">SDK OK</text>
-<text x="1042" y="226" fill="#555">G2, G3</text>
-<rect x="1150" y="169" width="251" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="1160" y="192" font-weight="bold">Not supported</text>
-<text x="1160" y="209" fill="#1a7f37">SDK OK</text>
-<text x="1160" y="226" fill="#555">G1, G2, G3</text>
-<rect x="1401" y="169" width="251" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="1411" y="192" font-weight="bold">Not supported</text>
-<text x="1411" y="209" fill="#1a7f37">SDK OK</text>
-<text x="1411" y="226" fill="#555">G1, G2, G3</text>
+<text x="387" y="209" fill="#b00020">Fix: OCPBUGS-78093</text>
+<text x="387" y="226" fill="#555">N1, N3, OCPBUGS-33311</text>
+<rect x="579" y="169" width="167" height="71" fill="#ffebe9" stroke="#d0d7de"/>
+<text x="589" y="192" font-weight="bold">Needs fix</text>
+<text x="589" y="209" fill="#b00020">Fix: OCPBUGS-78093</text>
+<text x="589" y="226" fill="#555">N1, N3, OCPBUGS-33311</text>
+<rect x="746" y="169" width="216" height="71" fill="#fff3cd" stroke="#d0d7de"/>
+<text x="756" y="192" font-weight="bold">Technology Preview</text>
+<text x="756" y="209" fill="#b00020">Fix: OCPBUGS-78093</text>
+<text x="756" y="226" fill="#555">N1, N3, OCPBUGS-33311</text>
+<rect x="962" y="169" width="195" height="71" fill="#ffebe9" stroke="#d0d7de"/>
+<text x="972" y="192" font-weight="bold">Needs fix</text>
+<text x="972" y="209" fill="#b00020">Fix: OCPBUGS-78093, G2</text>
+<text x="972" y="226" fill="#555">N1, N3, OCPBUGS-33311, G3</text>
+<rect x="1157" y="169" width="279" height="71" fill="#ffebe9" stroke="#d0d7de"/>
+<text x="1167" y="192" font-weight="bold">Needs fix</text>
+<text x="1167" y="209" fill="#b00020">Fix: OCPBUGS-78093, G1, G2</text>
+<text x="1167" y="226" fill="#555">N1, N3, G3</text>
+<rect x="1436" y="169" width="279" height="71" fill="#ffebe9" stroke="#d0d7de"/>
+<text x="1446" y="192" font-weight="bold">Needs fix</text>
+<text x="1446" y="209" fill="#b00020">Fix: OCPBUGS-78093, G1, G2</text>
+<text x="1446" y="226" fill="#555">N1, N3, G3</text>
 <rect x="0" y="240" width="377" height="71" fill="#ffffff" stroke="#d0d7de"/>
 <text x="10" y="263" font-weight="bold">UPI with Route 53 (ingress operator manages *.apps)</text>
-<rect x="377" y="240" width="272" height="71" fill="#d4edda" stroke="#d0d7de"/>
+<rect x="377" y="240" width="202" height="71" fill="#b7e4c7" stroke="#d0d7de"/>
 <text x="387" y="263" font-weight="bold">Supported</text>
-<text x="387" y="280" fill="#1a7f37">SDK OK</text>
+<text x="387" y="280" fill="#1a7f37">No known blocker</text>
 <text x="387" y="297" fill="#555">N2, N3</text>
-<rect x="649" y="240" width="111" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="659" y="263" font-weight="bold">Not supported</text>
-<text x="659" y="280" fill="#1a7f37">SDK OK</text>
-<text x="659" y="297" fill="#555"></text>
-<rect x="760" y="240" width="272" height="71" fill="#d4edda" stroke="#d0d7de"/>
-<text x="770" y="263" font-weight="bold">Supported</text>
-<text x="770" y="280" fill="#1a7f37">SDK OK</text>
-<text x="770" y="297" fill="#555">N2, N3</text>
-<rect x="1032" y="240" width="118" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="1042" y="263" font-weight="bold">Not supported</text>
-<text x="1042" y="280" fill="#1a7f37">SDK OK</text>
-<text x="1042" y="297" fill="#555"></text>
-<rect x="1150" y="240" width="251" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="1160" y="263" font-weight="bold">Not supported</text>
-<text x="1160" y="280" fill="#b00020">SDK gap: cluster-ingress-operator</text>
-<text x="1160" y="297" fill="#555">G1</text>
-<rect x="1401" y="240" width="251" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="1411" y="263" font-weight="bold">Not supported</text>
-<text x="1411" y="280" fill="#b00020">SDK gap: cluster-ingress-operator</text>
-<text x="1411" y="297" fill="#555">G1</text>
+<rect x="579" y="240" width="167" height="71" fill="#d8f3dc" stroke="#d0d7de"/>
+<text x="589" y="263" font-weight="bold">Works, untested</text>
+<text x="589" y="280" fill="#1a7f37">No known blocker</text>
+<text x="589" y="297" fill="#555">N2, N3</text>
+<rect x="746" y="240" width="216" height="71" fill="#b7e4c7" stroke="#d0d7de"/>
+<text x="756" y="263" font-weight="bold">Supported</text>
+<text x="756" y="280" fill="#1a7f37">No known blocker</text>
+<text x="756" y="297" fill="#555">N2, N3</text>
+<rect x="962" y="240" width="195" height="71" fill="#d8f3dc" stroke="#d0d7de"/>
+<text x="972" y="263" font-weight="bold">Works, untested</text>
+<text x="972" y="280" fill="#1a7f37">No known blocker</text>
+<text x="972" y="297" fill="#555">N2, N3</text>
+<rect x="1157" y="240" width="279" height="71" fill="#ffebe9" stroke="#d0d7de"/>
+<text x="1167" y="263" font-weight="bold">Needs fix</text>
+<text x="1167" y="280" fill="#b00020">Fix: cluster-ingress-operator</text>
+<text x="1167" y="297" fill="#555">N2, N3, G1</text>
+<rect x="1436" y="240" width="279" height="71" fill="#ffebe9" stroke="#d0d7de"/>
+<text x="1446" y="263" font-weight="bold">Needs fix</text>
+<text x="1446" y="280" fill="#b00020">Fix: cluster-ingress-operator</text>
+<text x="1446" y="297" fill="#555">N2, N3, G1</text>
 <rect x="0" y="311" width="377" height="71" fill="#ffffff" stroke="#d0d7de"/>
 <text x="10" y="334" font-weight="bold">UPI without Route 53 (DNS records by hand)</text>
-<rect x="377" y="311" width="272" height="71" fill="#d4edda" stroke="#d0d7de"/>
+<rect x="377" y="311" width="202" height="71" fill="#b7e4c7" stroke="#d0d7de"/>
 <text x="387" y="334" font-weight="bold">Supported</text>
-<text x="387" y="351" fill="#1a7f37">SDK OK</text>
+<text x="387" y="351" fill="#1a7f37">No known blocker</text>
 <text x="387" y="368" fill="#555">N3</text>
-<rect x="649" y="311" width="111" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="659" y="334" font-weight="bold">Not supported</text>
-<text x="659" y="351" fill="#1a7f37">SDK OK</text>
-<text x="659" y="368" fill="#555"></text>
-<rect x="760" y="311" width="272" height="71" fill="#d4edda" stroke="#d0d7de"/>
-<text x="770" y="334" font-weight="bold">Supported</text>
-<text x="770" y="351" fill="#1a7f37">SDK OK</text>
-<text x="770" y="368" fill="#555">N3</text>
-<rect x="1032" y="311" width="118" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="1042" y="334" font-weight="bold">Not supported</text>
-<text x="1042" y="351" fill="#1a7f37">SDK OK</text>
-<text x="1042" y="368" fill="#555"></text>
-<rect x="1150" y="311" width="251" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="1160" y="334" font-weight="bold">Not supported</text>
-<text x="1160" y="351" fill="#1a7f37">SDK OK</text>
-<text x="1160" y="368" fill="#555">G1</text>
-<rect x="1401" y="311" width="251" height="71" fill="#f1f1f1" stroke="#d0d7de"/>
-<text x="1411" y="334" font-weight="bold">Not supported</text>
-<text x="1411" y="351" fill="#1a7f37">SDK OK</text>
-<text x="1411" y="368" fill="#555">G1</text>
-<text x="0" y="403" fill="#555" font-size="11">Support status: Installing on AWS 4.22: §2.7.4 (secret regions), §3.7 (specialized regions, IPI), chapter 4 (UPI), §3.3.4.4 (user-provisioned DNS, Technology Preview)</text>
+<rect x="579" y="311" width="167" height="71" fill="#d8f3dc" stroke="#d0d7de"/>
+<text x="589" y="334" font-weight="bold">Works, untested</text>
+<text x="589" y="351" fill="#1a7f37">No known blocker</text>
+<text x="589" y="368" fill="#555">N3</text>
+<rect x="746" y="311" width="216" height="71" fill="#b7e4c7" stroke="#d0d7de"/>
+<text x="756" y="334" font-weight="bold">Supported</text>
+<text x="756" y="351" fill="#1a7f37">No known blocker</text>
+<text x="756" y="368" fill="#555">N3</text>
+<rect x="962" y="311" width="195" height="71" fill="#d8f3dc" stroke="#d0d7de"/>
+<text x="972" y="334" font-weight="bold">Works, untested</text>
+<text x="972" y="351" fill="#1a7f37">No known blocker</text>
+<text x="972" y="368" fill="#555">N3</text>
+<rect x="1157" y="311" width="279" height="71" fill="#fff1e5" stroke="#d0d7de"/>
+<text x="1167" y="334" font-weight="bold">Works with workaround, untested</text>
+<text x="1167" y="351" fill="#9a4b00">Workaround: G1</text>
+<text x="1167" y="368" fill="#555">N3</text>
+<rect x="1436" y="311" width="279" height="71" fill="#fff1e5" stroke="#d0d7de"/>
+<text x="1446" y="334" font-weight="bold">Works with workaround, untested</text>
+<text x="1446" y="351" fill="#9a4b00">Workaround: G1</text>
+<text x="1446" y="368" fill="#555">N3</text>
+<text x="0" y="403" fill="#555" font-size="11">Docs support only us-iso-east-1, us-isob-east-1 (Installing on AWS 4.22: §2.7.4 (secret regions), §3.7 (specialized regions, IPI), chapter 4 (UPI), §3.3.4.4 (user-provisioned DNS, Technology Preview)). Other cells are a technical assessment, not a support statement. IDs: see matrix-4.22.22.md</text>
 </svg>
