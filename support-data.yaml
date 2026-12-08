@@ -165,13 +165,15 @@ installer_gaps:
       UPI: add the region CA by hand to the cloud-provider-config manifest (ca-bundle.pem) and to the
       bootstrap /opt/openshift/tls/cloud-ca-cert.pem. IPI has no hook for this.
   - id: G2
-    title: CAPA leaves security groups off NLBs only in us-iso-east-1, us-iso-west-1, us-isob-east-1
+    title: CAPA still leaves security groups off NLBs in us-iso-east-1, us-iso-west-1, us-isob-east-1
     where: cluster-api/providers/aws/vendor/sigs.k8s.io/cluster-api-provider-aws/v2/pkg/cloud/services/elb/loadbalancer.go:70
     effect: >-
-      IPI creates the API NLB with security groups, which ISO NLBs don't accept (verified in
-      us-iso-east-1, assumed for every ISO region until proven otherwise).
+      IPI creates the API NLB without security groups in these regions, a limit ISO NLBs no longer
+      have: every ISO region now accepts NLB security groups. The install works; the list is out of
+      date and should be removed. Other ISO regions already get security groups, which works.
     deployments: [ipi, ipi-updns]
-    regions: [us-isob-west-1, us-isof-east-1, us-isof-south-1]
+    regions: [us-iso-west-1]
+    impact: minor
   - id: G3
     title: destroy cluster's tagging-client switch lists only us-iso-east-1, us-iso-west-1, us-isob-east-1
     where: pkg/destroy/aws/aws.go:301
